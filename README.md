@@ -95,26 +95,26 @@ The table lists the variables that carry content and the dataset (table) that st
 
 ## Dataset Overview
 <!-- DATASET_OVERVIEW_START -->
-**Last updated:** 2026-11-27 09:40 UTC
+**Last updated:** 2026-12-01 17:23 UTC
 
 | Dataset | Records | Items | Files | Observed | Content |
 |---|---|---|---|---|---|
-| `chart_snapshots` | 1,287 | 859 | 10 | 2026-10-28 to 2026-11-27 | A chart or ranking as published at one observation; stored again only when the source changes it. |
+| `chart_snapshots` | 1,305 | 877 | 11 | 2026-10-28 to 2026-12-01 | A chart or ranking as published at one observation; stored again only when the source changes it. |
 | `chart_catalog` | 12 | 12 | 1 | 2026-10-28 to 2026-10-28 | An entry of the chart configuration, recorded when it appears or changes. |
 | `entities` | 215 | 215 | 1 | 2026-10-28 to 2026-10-28 | An entry of the entity registry, recorded when it appears or changes. |
-| `wikipedia_pageviews` | 1,075 | 1,075 | 5 | 2026-10-28 to 2026-11-24 | Daily views of the German Wikipedia article of a registered entity. |
-| `news_items` | 10,329 | 10,329 | 9 | 2026-10-30 to 2026-11-27 | Metadata of one news article. The text is not stored. |
-| `press_releases` | 6 | 6 | 4 | 2026-11-10 to 2026-11-20 | Metadata of one press release. The text is not stored. |
-| `text_annotations` | 3,150 | 3,150 | 9 | 2026-10-30 to 2026-11-27 | Gemini labels of one news article or press release. |
+| `wikipedia_pageviews` | 1,290 | 1,290 | 6 | 2026-10-28 to 2026-12-01 | Daily views of the German Wikipedia article of a registered entity. |
+| `news_items` | 11,460 | 11,460 | 10 | 2026-10-30 to 2026-12-01 | Metadata of one news article. The text is not stored. |
+| `press_releases` | 7 | 7 | 5 | 2026-11-10 to 2026-12-01 | Metadata of one press release. The text is not stored. |
+| `text_annotations` | 3,500 | 3,500 | 10 | 2026-10-30 to 2026-12-01 | Gemini labels of one news article or press release. |
 
 **Runs**
 
-- **Latest run:** 2026-11-27 09:36 UTC (normal)
+- **Latest run:** 2026-12-01 17:16 UTC (normal)
   - `chart_catalog`: ok
-  - `charts`: ok (chart_snapshots 7)
+  - `charts`: ok (chart_snapshots 18)
   - `entities`: ok
-  - `feeds`: ok (news_items 1,215, text_annotations 350)
-  - `wikipedia_pageviews`: not_due
+  - `feeds`: ok (news_items 1,131, press_releases 1, text_annotations 350)
+  - `wikipedia_pageviews`: ok (wikipedia_pageviews 215)
 
 **Charts**
 
@@ -122,37 +122,37 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Chart | Lists | Latest list | First entries |
 |---|---|---|---|
-| Apple Music: most played songs, Germany | 7 | 2026-11-20 | 1. Housewife (Tate McRae); 2. Flower In A Hurricane [From GTAVI: Original Score] (Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard); 3. Stop The Wedding! (Ashe) |
-| Apple Music: most played albums, Germany | 6 | 2026-11-20 | 1. Grand Theft Auto VI: The Album (Verschiedene Interpret:innen); 2. Carnaval De Luz (U2); 3. Regen - Regengeräusche (Torsten Abrolat & Regen Macher) |
-| Apple Podcasts: top shows, Germany | 7 | 2026-11-20 | 1. RONZHEIMER. (Paul Ronzheimer); 2. Mordlust (Paulina Krasa & Laura Wohlers); 3. Apokalypse & Filterkaffee (Micky Beisenherz & Studio Bummens) |
-| Apple Podcasts: trending episodes, Germany | 7 | 2026-11-20 | 1. Die große Wut auf Deutschlands Ukraine-Politik. Mit Claudia Major (Paul Ronzheimer); 2. #371 BEI DÄMMERUNG IST DAS PFERD ZU BELEUCHTEN (Felix Lobrecht & Tommi Schmitt); 3. LdN503 WTF: Wie Springer-Chef Döpfner fast eine halbe Milliarde Steuern sparte (Philip Banse & Ulf Buermeyer) |
-| App Store: top free iPhone apps, Germany | 6 | 2026-11-20 | 1. AOK Ident (AOK Mein Leben GbR); 2. Nect Wallet (Nect); 3. Claude by Anthropic (Anthropic PBC) |
-| App Store: top paid iPhone apps, Germany | 6 | 2026-11-20 | 1. Blitzer.de PRO (Eifrig Media); 2. Threema. Der sichere Messenger (Threema GmbH); 3. Führerschein 2026 GOLD (theorie24 GmbH) |
-| Apple Books: top paid books, Germany | 7 | 2026-11-20 | 1. Perry Rhodan 3405: Operation Persephone (Lucy Guth); 2. Verräterische Treue (J. D. Robb); 3. The Dungeon Anarchist's Cookbook (Matt Dinniman) |
-| Apple Books: top free books, Germany | 7 | 2026-11-20 | 1. Ausgerechnet Sylt (Thomas Herzberg); 2. Absolute Bedrohung (Ein Jake Mercer Politthriller — Band 1) (Jack Mars); 3. Icebreaker (Hannah Grace) |
-| Apple Books: top audiobooks, Germany | 7 | 2026-11-20 | 1. Fleischpflanzerl-Misere: Franz Eberhofer, Band 14 (Rita Falk); 2. MORD UND MEER - Tatort Laboe (Lea Jansen); 3. Inspektor Takeda und der lichte Schatten (Henrik Siebold) |
-| Google Trends: trending searches, Germany | 11 | 2026-11-27 | 1. cyprien sarrazin; 2. winterdienst; 3. trump news |
-| German Wikipedia: most viewed articles per day | 467 | 2026-11-26 | 1. Andy Taylor (Musiker); 2. Vera von Lehndorff; 3. Liste der größten Auslegerbrücken |
-| Wikipedia: most viewed articles from Germany per day, all editions | 749 | 2026-11-26 | 1. Andy Taylor (Musiker) (de.wikipedia); 2. Vera von Lehndorff (de.wikipedia); 3. Liste der größten Auslegerbrücken (de.wikipedia) |
+| Apple Music: most played songs, Germany | 8 | 2026-12-01 | 1. All I Want for Christmas Is You (Mariah Carey); 2. Merry Christmas Everyone (Shakin' Stevens); 3. Last Christmas (Wham!) |
+| Apple Music: most played albums, Germany | 7 | 2026-12-01 | 1. FRIEDEN (Sido); 2. Die 30 besten Weihnachts- Und Winterlieder (Simone Sommerland, Karsten Glück & Die Kita-Frösche); 3. Christmas (Deluxe 10th Anniversary Edition) (Michael Bublé) |
+| Apple Podcasts: top shows, Germany | 8 | 2026-12-01 | 1. RONZHEIMER. (Paul Ronzheimer); 2. Apokalypse & Filterkaffee (Micky Beisenherz & Studio Bummens); 3. MORD AUF EX (Leonie Bartsch & Linn Schütze) |
+| Apple Podcasts: trending episodes, Germany | 8 | 2026-12-01 | 1. Raumfahrt: Der große Plan von Isar Aerospace / Kraftwerke: Die große Posse um die Bundesnetzagentur (Friederike Hofmann, Sven Prange und die Handelsblatt Redaktion, Handelsblatt); 2. ARGE Engpässe (Micky Beisenherz & Studio Bummens); 3. Rechts vs. Links: Europa vor dem großen Polit-Beben. Mit Ulrich Wickert (Paul Ronzheimer) |
+| App Store: top free iPhone apps, Germany | 7 | 2026-12-01 | 1. AOK Ident (AOK Mein Leben GbR); 2. Shop: Tracken, Zahlen, Finden (Shopify Inc.); 3. Nect Wallet (Nect) |
+| App Store: top paid iPhone apps, Germany | 7 | 2026-12-01 | 1. Blitzer.de PRO (Eifrig Media); 2. Threema. Der sichere Messenger (Threema GmbH); 3. AnkiMobile Flashcards (Anki Software, LLC) |
+| Apple Books: top paid books, Germany | 8 | 2026-12-01 | 1. Nachtjäger (Anders de la Motte); 2. PENDERGAST – The Beginning (Douglas Preston & Lincoln Child); 3. Orlandos Vermächtnis (Harry Whittaker) |
+| Apple Books: top free books, Germany | 8 | 2026-12-01 | 1. Dunbridge Academy - A Christmas to Remember (Sarah Sprinz); 2. Ausgerechnet Sylt (Thomas Herzberg); 3. Mamies kleinster Coup (René Laffite) |
+| Apple Books: top audiobooks, Germany | 8 | 2026-12-01 | 1. Es blieb nur dieser Blick - Die Kale-Hatfield-Story - Psychothriller, Band 1 (ungekürzt) (Marion Schreiner); 2. Afrika (Daniel Kehlmann); 3. Mord auf Ellis Island (Rhys Bowen) |
+| Google Trends: trending searches, Germany | 12 | 2026-12-01 | 1. kyjiw; 2. ard zdf deutschlandradio beitragsservice; 3. tatjana maria |
+| German Wikipedia: most viewed articles per day | 471 | 2026-11-30 | 1. Juan Amador; 2. Chinatown (Film); 3. Parlamentswahl in Spanien 2026 |
+| Wikipedia: most viewed articles from Germany per day, all editions | 753 | 2026-11-30 | 1. Juan Amador (de.wikipedia); 2. Chinatown (Film) (de.wikipedia); 3. Liste der größten Auslegerbrücken (de.wikipedia) |
 
 **Entities and Wikipedia views**
 
 - **Registered entities:** 215 (person 62, concept 39, platform 20, festival or event 18, tv show 17, product 11, brand 10, sports 9, music group 8, video game 8, institution 5, film series 4, movement 3, award 1)
 
-**Most viewed entities, 2026-11-17 to 2026-11-23**
+**Most viewed entities, 2026-11-24 to 2026-11-30**
 
 | Entity | Views |
 |---|---|
-| Grand Theft Auto VI | 228,450 |
-| James Bond | 77,898 |
-| ChatGPT | 56,365 |
-| Tokio Hotel | 30,352 |
-| PlayStation 5 | 29,888 |
-| Giovanni Zarrella | 23,954 |
-| Black Friday | 23,374 |
-| YouTube | 19,302 |
-| Peter Maffay | 18,027 |
-| Knossi | 15,102 |
+| ChatGPT | 53,888 |
+| Grand Theft Auto VI | 49,416 |
+| Knossi | 32,910 |
+| Florian Silbereisen | 23,879 |
+| Black Friday | 23,382 |
+| James Bond | 22,630 |
+| YouTube | 19,154 |
+| Udo Lindenberg | 18,562 |
+| Tokio Hotel | 17,506 |
+| Wetten, dass..? | 17,170 |
 
 **Sources**
 
@@ -164,31 +164,31 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Source | Type | Status | Items | Last 30 days | Annotated | With lead text | Latest publication |
 |---|---|---|---|---|---|---|---|
-| 1LIVE | public youth media | active | 63 | 63 | 98.4% (62) | 0.0% (0) | 2026-11-27 |
-| Berliner Zeitung | regional daily | active | 176 | 176 | 76.7% (135) | 76.7% (135) | 2026-11-27 |
-| Bild | tabloid | active | 1,972 | 1,972 | 6.9% (137) | 6.9% (137) | 2026-11-27 |
-| Brigitte | womens magazine | active | 155 | 155 | 72.9% (113) | 52.3% (81) | 2026-11-27 |
-| Der Spiegel | weekly magazine | active | 370 | 370 | 37.6% (139) | 0.0% (0) | 2026-11-27 |
-| Der Tagesspiegel | national daily | active | 665 | 665 | 20.9% (139) | 0.0% (0) | 2026-11-27 |
-| Die Welt | national daily | active | 1,010 | 1,010 | 13.8% (139) | 13.6% (137) | 2026-11-27 |
-| DWDL.de | trade press | active | 267 | 267 | 49.4% (132) | 49.4% (132) | 2026-11-27 |
-| Eltern | family magazine | active | 151 | 151 | 74.8% (113) | 66.2% (100) | 2026-11-27 |
-| Focus Online | weekly magazine | active | 1,231 | 1,231 | 11.2% (138) | 11.2% (138) | 2026-11-27 |
-| Gala | celebrity magazine | active | 160 | 160 | 71.2% (114) | 47.5% (76) | 2026-11-27 |
-| Hamburger Abendblatt | regional daily | active | 393 | 393 | 34.6% (136) | 0.0% (0) | 2026-11-27 |
-| laut.de | music magazine | active | 169 | 169 | 75.7% (128) | 75.7% (128) | 2026-11-26 |
-| Mein-MMO | games magazine | active | 82 | 82 | 100.0% (82) | 100.0% (82) | 2026-11-27 |
-| Moviepilot | film tv magazine | active | 178 | 178 | 74.2% (132) | 74.2% (132) | 2026-11-27 |
-| Musikexpress | music magazine | active | 306 | 306 | 43.1% (132) | 0.0% (0) | 2026-11-27 |
-| n-tv.de | online only | active | 550 | 550 | 24.9% (137) | 24.7% (136) | 2026-11-27 |
-| Promiflash | celebrity magazine | active | 180 | 180 | 75.6% (136) | 75.6% (136) | 2026-11-27 |
-| Quotenmeter.de | trade press | active | 424 | 424 | 27.6% (117) | 27.6% (117) | 2026-11-27 |
-| Rolling Stone (Deutschland) | music magazine | active | 270 | 270 | 49.3% (133) | 0.0% (0) | 2026-11-27 |
-| Süddeutsche Zeitung | national daily | active | 274 | 274 | 50.7% (139) | 0.0% (0) | 2026-11-26 |
-| t-online | online only | active | 742 | 742 | 18.6% (138) | 0.0% (0) | 2026-11-27 |
-| taz | national daily | active | 111 | 111 | 94.6% (105) | 0.0% (0) | 2026-11-27 |
-| Utopia | lifestyle magazine | active | 179 | 179 | 73.2% (131) | 0.0% (0) | 2026-11-27 |
-| ZDFheute | public broadcaster national | active | 251 | 251 | 54.6% (137) | 41.8% (105) | 2026-11-27 |
+| 1LIVE | public youth media | active | 69 | 69 | 98.6% (68) | 0.0% (0) | 2026-12-01 |
+| Berliner Zeitung | regional daily | active | 201 | 174 | 74.6% (150) | 74.6% (150) | 2026-12-01 |
+| Bild | tabloid | active | 2,181 | 1,953 | 7.0% (152) | 7.0% (152) | 2026-12-01 |
+| Brigitte | womens magazine | active | 172 | 172 | 73.8% (127) | 52.9% (91) | 2026-12-01 |
+| Der Spiegel | weekly magazine | active | 411 | 369 | 37.5% (154) | 0.0% (0) | 2026-12-01 |
+| Der Tagesspiegel | national daily | active | 738 | 661 | 20.9% (154) | 0.0% (0) | 2026-12-01 |
+| Die Welt | national daily | active | 1,121 | 1,017 | 13.7% (154) | 13.5% (151) | 2026-12-01 |
+| DWDL.de | trade press | active | 297 | 267 | 49.2% (146) | 49.2% (146) | 2026-12-01 |
+| Eltern | family magazine | active | 170 | 170 | 74.7% (127) | 64.7% (110) | 2026-12-01 |
+| Focus Online | weekly magazine | active | 1,381 | 1,241 | 11.1% (153) | 11.1% (153) | 2026-12-01 |
+| Gala | celebrity magazine | active | 180 | 180 | 71.1% (128) | 47.2% (85) | 2026-12-01 |
+| Hamburger Abendblatt | regional daily | active | 433 | 374 | 34.9% (151) | 0.0% (0) | 2026-12-01 |
+| laut.de | music magazine | active | 184 | 144 | 77.2% (142) | 77.2% (142) | 2026-12-01 |
+| Mein-MMO | games magazine | active | 92 | 82 | 100.0% (92) | 100.0% (92) | 2026-12-01 |
+| Moviepilot | film tv magazine | active | 198 | 178 | 73.7% (146) | 73.7% (146) | 2026-12-01 |
+| Musikexpress | music magazine | active | 330 | 271 | 44.5% (147) | 0.0% (0) | 2026-12-01 |
+| n-tv.de | online only | active | 611 | 550 | 24.9% (152) | 24.7% (151) | 2026-12-01 |
+| Promiflash | celebrity magazine | active | 200 | 180 | 75.5% (151) | 75.5% (151) | 2026-12-01 |
+| Quotenmeter.de | trade press | active | 476 | 401 | 27.5% (131) | 27.5% (131) | 2026-12-01 |
+| Rolling Stone (Deutschland) | music magazine | active | 300 | 270 | 49.0% (147) | 0.0% (0) | 2026-12-01 |
+| Süddeutsche Zeitung | national daily | active | 295 | 262 | 52.2% (154) | 0.0% (0) | 2026-12-01 |
+| t-online | online only | active | 819 | 731 | 18.7% (153) | 0.0% (0) | 2026-12-01 |
+| taz | national daily | active | 123 | 110 | 95.1% (117) | 0.0% (0) | 2026-12-01 |
+| Utopia | lifestyle magazine | active | 198 | 178 | 73.2% (145) | 0.0% (0) | 2026-12-01 |
+| ZDFheute | public broadcaster national | active | 280 | 244 | 54.3% (152) | 41.8% (117) | 2026-12-01 |
 
 </details>
 
@@ -198,90 +198,90 @@ The table lists the variables that carry content and the dataset (table) that st
 | Source | Type | Status | Items | Last 30 days | Annotated | With lead text | Latest publication |
 |---|---|---|---|---|---|---|---|
 | Bundesverband Musikindustrie | industry association | active | 0 | 0 | 0.0% (0) | 0.0% (0) | none |
-| game - Verband der deutschen Games-Branche | industry association | active | 6 | 6 | 100.0% (6) | 100.0% (6) | 2026-11-19 |
+| game - Verband der deutschen Games-Branche | industry association | active | 7 | 7 | 100.0% (7) | 100.0% (7) | 2026-11-30 |
 
 </details>
 
 **Annotations**
 
-- **Annotated items:** 3,150 of 10,335 (30.5%)
-- **Text seen by the model:** title_teaser 6,151, title_only 2,406, lead_text 1,778
-- **Pop culture items of the last 30 days:** 2,796
+- **Annotated items:** 3,500 of 11,467 (30.5%)
+- **Text seen by the model:** title_teaser 6,835, title_only 2,657, lead_text 1,975
+- **Pop culture items of the last 30 days:** 2,820
 
 **Main fields**
 
 | Field | Items | Share |
 |---|---|---|
-| Music | 520 | 18.6% |
-| Celebrities and royals | 478 | 17.1% |
-| TV and streaming | 461 | 16.5% |
-| Film and cinema | 309 | 11.1% |
-| Games and esports | 110 | 3.9% |
-| Family and parenting | 98 | 3.5% |
-| Shopping and consumer products | 91 | 3.3% |
-| Food and drink | 86 | 3.1% |
-| Travel and leisure | 75 | 2.7% |
-| Books and literature | 63 | 2.3% |
+| Music | 519 | 18.4% |
+| Celebrities and royals | 462 | 16.4% |
+| TV and streaming | 455 | 16.1% |
+| Film and cinema | 332 | 11.8% |
+| Family and parenting | 109 | 3.9% |
+| Games and esports | 108 | 3.8% |
+| Shopping and consumer products | 100 | 3.5% |
+| Food and drink | 87 | 3.1% |
+| Travel and leisure | 72 | 2.6% |
+| Books and literature | 70 | 2.5% |
 
 **People named most often**
 
 | Person or group | Items | Share |
 |---|---|---|
-| Robert Pattinson | 30 | 1.1% |
-| Patrick Stewart | 29 | 1.0% |
-| Bill Kaulitz | 28 | 1.0% |
+| Bill Kaulitz | 38 | 1.3% |
+| Robert Pattinson | 34 | 1.2% |
+| Tom Kaulitz | 28 | 1.0% |
 | Russell Brand | 25 | 0.9% |
-| Tom Kaulitz | 22 | 0.8% |
-| Donald Trump | 19 | 0.7% |
+| Daniel Craig | 19 | 0.7% |
 | Taylor Swift | 17 | 0.6% |
-| Daniel Craig | 17 | 0.6% |
-| Günther Jauch | 16 | 0.6% |
 | William, Prince of Wales | 16 | 0.6% |
+| Donald Trump | 16 | 0.6% |
+| Dwayne Johnson | 16 | 0.6% |
+| Günther Jauch | 15 | 0.5% |
 
 **Brands and products named most often**
 
 | Brand or product | Items | Share |
 |---|---|---|
-| AIDA | 4 | 0.1% |
+| Roborock Qrevo S Pro | 5 | 0.2% |
 | Nintendo Switch 2 | 4 | 0.1% |
-| Roborock Qrevo S Pro | 4 | 0.1% |
 | Schokoriegel | 3 | 0.1% |
-| Süßwaren | 2 | 0.1% |
-| Mientus | 2 | 0.1% |
-| Oatly | 2 | 0.1% |
 | Dior | 2 | 0.1% |
+| AIDA | 2 | 0.1% |
 | Ninja Foodi Max Dual Zone | 2 | 0.1% |
 | Philips Dual Basket 3000 | 2 | 0.1% |
+| Skims Adventskalender | 2 | 0.1% |
+| Mein Schiff | 2 | 0.1% |
+| Lego Star Wars | 2 | 0.1% |
 
 **Lifestyle advice**
 
 | Topic | Items | Share |
 |---|---|---|
-| Parenting | 93 | 3.3% |
-| Diet and nutrition | 89 | 3.2% |
+| Parenting | 101 | 3.6% |
+| Diet and nutrition | 94 | 3.3% |
 | Mental health and self-care | 55 | 2.0% |
-| Style and fashion | 49 | 1.8% |
-| Travel | 42 | 1.5% |
-| Fitness and exercise | 40 | 1.4% |
-| Sustainability | 37 | 1.3% |
-| Home and interior | 34 | 1.2% |
-| Saving and personal finance | 24 | 0.9% |
-| Dating and relationships | 19 | 0.7% |
+| Style and fashion | 53 | 1.9% |
+| Travel | 40 | 1.4% |
+| Sustainability | 40 | 1.4% |
+| Fitness and exercise | 38 | 1.3% |
+| Home and interior | 33 | 1.2% |
+| Saving and personal finance | 26 | 0.9% |
+| Dating and relationships | 20 | 0.7% |
 
 **Opinions: targets named most often**
 
 | Target | Mentions | Favorable | Unfavorable | Neutral or mixed |
 |---|---|---|---|---|
-| Consumerism and shopping | 17 | 3 | 12 | 2 |
-| Artificial intelligence | 16 | 2 | 9 | 5 |
-| Sustainability and conscious consumption | 10 | 10 | 0 | 0 |
-| Social media | 9 | 0 | 9 | 0 |
-| Democracy | 7 | 6 | 1 | 0 |
-| Political parties and politicians | 6 | 0 | 6 | 0 |
+| Consumerism and shopping | 16 | 3 | 11 | 2 |
+| Artificial intelligence | 15 | 2 | 9 | 4 |
+| Sustainability and conscious consumption | 12 | 12 | 0 | 0 |
+| Social media | 7 | 0 | 7 | 0 |
+| Democracy | 6 | 6 | 0 | 0 |
 | Feminism | 6 | 5 | 1 | 0 |
-| Climate protection | 5 | 5 | 0 | 0 |
-| LGBTQ rights | 5 | 3 | 2 | 0 |
+| Public broadcasting | 6 | 2 | 3 | 1 |
+| Diversity and inclusion | 5 | 3 | 2 | 0 |
 | Having children | 5 | 3 | 2 | 0 |
+| Marriage | 5 | 3 | 1 | 1 |
 
 **Fields** (Filled: records with a value that is not null and not empty)
 
@@ -290,27 +290,27 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,287) | 859 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,287) | 2 |
-| `dataset` | Name of the dataset. | 100.0% (1,287) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (1,287) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,287) | 294 |
-| `source_id` | Id of the source (chart, API, configuration file, outlet or press source). | 100.0% (1,287) | 12 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,287) | 799 |
-| `license` | License or terms of the source. | 100.0% (1,287) | 3 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (1,287) | 2 |
-| `chart_id` | Stable id of the chart in config/charts.toml, e.g. 'apple.music_top_songs'. | 100.0% (1,287) | 12 |
-| `chart_name` | Name of the chart. | 100.0% (1,287) | 12 |
-| `domain` | Field of pop culture the chart measures. | 100.0% (1,287) | 6 |
-| `provider` | Provider id of config/charts.toml. | 100.0% (1,287) | 3 |
-| `country` | Country of the chart (ISO 3166-1 alpha-2); null for a chart of a language edition such as de.wikipedia. | 63.7% (820) | 1 |
-| `period` | live: the current list of a source without history, dated by the day of observation; day: the list of a past day as published by the source. | 100.0% (1,287) | 2 |
-| `chart_date` | Day the list refers to: the day of observation (UTC) for live lists, the day of the list for daily lists. | 100.0% (1,287) | 396 |
-| `source_updated` | Time at which the source states it updated the list (UTC), if given. | 4.7% (60) | 60 |
-| `entry_kind` | Kind of the entries. | 100.0% (1,287) | 9 |
-| `metric_name` | Meaning of the metric of the entries, e.g. 'views' or 'approximate searches'; null if the chart has no metric. | 95.3% (1,227) | 3 |
-| `entries` | The positions of the list in order of rank. | 100.0% (1,287) | 114,056 |
-| `entry_count` | Number of entries. | 100.0% (1,287) | 3 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,305) | 877 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,305) | 2 |
+| `dataset` | Name of the dataset. | 100.0% (1,305) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (1,305) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,305) | 305 |
+| `source_id` | Id of the source (chart, API, configuration file, outlet or press source). | 100.0% (1,305) | 12 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,305) | 807 |
+| `license` | License or terms of the source. | 100.0% (1,305) | 3 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (1,305) | 2 |
+| `chart_id` | Stable id of the chart in config/charts.toml, e.g. 'apple.music_top_songs'. | 100.0% (1,305) | 12 |
+| `chart_name` | Name of the chart. | 100.0% (1,305) | 12 |
+| `domain` | Field of pop culture the chart measures. | 100.0% (1,305) | 6 |
+| `provider` | Provider id of config/charts.toml. | 100.0% (1,305) | 3 |
+| `country` | Country of the chart (ISO 3166-1 alpha-2); null for a chart of a language edition such as de.wikipedia. | 63.9% (834) | 1 |
+| `period` | live: the current list of a source without history, dated by the day of observation; day: the list of a past day as published by the source. | 100.0% (1,305) | 2 |
+| `chart_date` | Day the list refers to: the day of observation (UTC) for live lists, the day of the list for daily lists. | 100.0% (1,305) | 400 |
+| `source_updated` | Time at which the source states it updated the list (UTC), if given. | 5.3% (69) | 69 |
+| `entry_kind` | Kind of the entries. | 100.0% (1,305) | 9 |
+| `metric_name` | Meaning of the metric of the entries, e.g. 'views' or 'approximate searches'; null if the chart has no metric. | 94.7% (1,236) | 3 |
+| `entries` | The positions of the list in order of rank. | 100.0% (1,305) | 115,706 |
+| `entry_count` | Number of entries. | 100.0% (1,305) | 3 |
 
 </details>
 
@@ -374,22 +374,22 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,075) | 1,075 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,075) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (1,075) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (1,075) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,075) | 223 |
-| `source_id` | Id of the source (chart, API, configuration file, outlet or press source). | 100.0% (1,075) | 1 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,075) | 1,075 |
-| `license` | License or terms of the source. | 100.0% (1,075) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (1,075) | 2 |
-| `entity_id` | Id of the entity in the registry. | 100.0% (1,075) | 215 |
-| `entity_type` | Type of the entity. | 100.0% (1,075) | 14 |
-| `domain` | Field of the entity. | 100.0% (1,075) | 21 |
-| `wikipedia_project` | Wikipedia edition, de.wikipedia. | 100.0% (1,075) | 1 |
-| `wikipedia_title` | Title of the article at the time of the request. | 100.0% (1,075) | 215 |
-| `wikidata_qid` | Wikidata id of the article, the key to the people of text_annotations and to other datasets. | 100.0% (1,075) | 215 |
-| `daily_views` | Views by human users per day (UTC), for the days since the previous record. | 100.0% (1,075) | 4,164 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (1,290) | 1,290 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (1,290) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (1,290) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (1,290) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (1,290) | 251 |
+| `source_id` | Id of the source (chart, API, configuration file, outlet or press source). | 100.0% (1,290) | 1 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (1,290) | 1,290 |
+| `license` | License or terms of the source. | 100.0% (1,290) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (1,290) | 2 |
+| `entity_id` | Id of the entity in the registry. | 100.0% (1,290) | 215 |
+| `entity_type` | Type of the entity. | 100.0% (1,290) | 14 |
+| `domain` | Field of the entity. | 100.0% (1,290) | 21 |
+| `wikipedia_project` | Wikipedia edition, de.wikipedia. | 100.0% (1,290) | 1 |
+| `wikipedia_title` | Title of the article at the time of the request. | 100.0% (1,290) | 215 |
+| `wikidata_qid` | Wikidata id of the article, the key to the people of text_annotations and to other datasets. | 100.0% (1,290) | 215 |
+| `daily_views` | Views by human users per day (UTC), for the days since the previous record. | 100.0% (1,290) | 4,171 |
 
 </details>
 
@@ -398,37 +398,37 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (10,329) | 10,329 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (10,329) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (10,329) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (10,329) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (10,329) | 967 |
-| `source_id` | Id of the source (chart, API, configuration file, outlet or press source). | 100.0% (10,329) | 25 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (10,329) | 10,329 |
-| `license` | License or terms of the source. | 100.0% (10,329) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (10,329) | 1 |
-| `outlet_id` | Id of the outlet. | 100.0% (10,329) | 25 |
-| `outlet_type` | Type of the outlet. | 100.0% (10,329) | 15 |
-| `owner_group` | Publisher group of the outlet, or 'public' for public broadcasters. | 100.0% (10,329) | 19 |
-| `home_state` | State of a regional outlet; null for national outlets. | 6.1% (632) | 3 |
-| `outlet_focus` | Field of a specialist outlet; null for general outlets. | 25.0% (2,584) | 8 |
-| `audience` | Main audience of the outlet. | 100.0% (10,329) | 4 |
-| `channel` | Where the article was found: RSS/Atom feed or news sitemap. | 100.0% (10,329) | 2 |
-| `url` | URL of the article. | 100.0% (10,329) | 10,329 |
-| `canonical_url` | Canonical URL declared by the article page. | 18.3% (1,888) | 1,888 |
-| `title` | Title of the article. | 100.0% (10,329) | 10,165 |
-| `published_at` | Publication time (UTC). | 95.8% (9,899) | 9,151 |
-| `updated_at` | Last modification time from the article page (UTC). | 11.2% (1,152) | 1,127 |
-| `section` | Section of the outlet, from the page or the feed. | 55.4% (5,726) | 551 |
-| `feed_categories` | Categories of the item in the feed. | 51.7% (5,344) | 5,664 |
-| `keywords` | Keywords from the article page or the news sitemap. | 24.2% (2,502) | 5,521 |
-| `jsonld_type` | schema.org type of the article page, e.g. NewsArticle or ReviewNewsArticle. | 12.2% (1,255) | 3 |
-| `is_agency_copy` | True if the article is credited to a news agency (dpa, AFP, Reuters, epd, KNA, AP, SID). Null without page data. | 12.2% (1,255) | 2 |
-| `author_count` | Number of named authors. Author names are not stored. Null without page data. | 12.2% (1,255) | 5 |
-| `word_count` | Word count from the article page. Null if not given. | 0.8% (82) | 80 |
-| `is_paywalled` | True if the page marks the article as not accessible for free. Null without page data. | 5.2% (533) | 2 |
-| `has_video` | True if the article page embeds a video. Null without page data. | 18.3% (1,890) | 2 |
-| `content_basis` | Text available for the annotation: title only, title and teaser, or lead text of the page. | 100.0% (10,329) | 3 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (11,460) | 11,460 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (11,460) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (11,460) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (11,460) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (11,460) | 1,059 |
+| `source_id` | Id of the source (chart, API, configuration file, outlet or press source). | 100.0% (11,460) | 25 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (11,460) | 11,460 |
+| `license` | License or terms of the source. | 100.0% (11,460) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (11,460) | 1 |
+| `outlet_id` | Id of the outlet. | 100.0% (11,460) | 25 |
+| `outlet_type` | Type of the outlet. | 100.0% (11,460) | 15 |
+| `owner_group` | Publisher group of the outlet, or 'public' for public broadcasters. | 100.0% (11,460) | 19 |
+| `home_state` | State of a regional outlet; null for national outlets. | 6.1% (703) | 3 |
+| `outlet_focus` | Field of a specialist outlet; null for general outlets. | 25.0% (2,866) | 8 |
+| `audience` | Main audience of the outlet. | 100.0% (11,460) | 4 |
+| `channel` | Where the article was found: RSS/Atom feed or news sitemap. | 100.0% (11,460) | 2 |
+| `url` | URL of the article. | 100.0% (11,460) | 11,460 |
+| `canonical_url` | Canonical URL declared by the article page. | 18.3% (2,101) | 2,101 |
+| `title` | Title of the article. | 100.0% (11,460) | 11,287 |
+| `published_at` | Publication time (UTC). | 95.8% (10,978) | 10,165 |
+| `updated_at` | Last modification time from the article page (UTC). | 11.3% (1,297) | 1,270 |
+| `section` | Section of the outlet, from the page or the feed. | 55.5% (6,365) | 616 |
+| `feed_categories` | Categories of the item in the feed. | 51.8% (5,932) | 6,098 |
+| `keywords` | Keywords from the article page or the news sitemap. | 24.1% (2,764) | 5,895 |
+| `jsonld_type` | schema.org type of the article page, e.g. NewsArticle or ReviewNewsArticle. | 12.2% (1,401) | 3 |
+| `is_agency_copy` | True if the article is credited to a news agency (dpa, AFP, Reuters, epd, KNA, AP, SID). Null without page data. | 12.2% (1,401) | 2 |
+| `author_count` | Number of named authors. Author names are not stored. Null without page data. | 12.2% (1,401) | 5 |
+| `word_count` | Word count from the article page. Null if not given. | 0.8% (92) | 89 |
+| `is_paywalled` | True if the page marks the article as not accessible for free. Null without page data. | 5.3% (602) | 2 |
+| `has_video` | True if the article page embeds a video. Null without page data. | 18.4% (2,103) | 2 |
+| `content_basis` | Text available for the annotation: title only, title and teaser, or lead text of the page. | 100.0% (11,460) | 3 |
 
 </details>
 
@@ -437,24 +437,24 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (6) | 6 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (6) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (6) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (6) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (6) | 6 |
-| `source_id` | Id of the source (chart, API, configuration file, outlet or press source). | 100.0% (6) | 1 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (6) | 6 |
-| `license` | License or terms of the source. | 100.0% (6) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (6) | 1 |
-| `press_source_id` | Id of the press source. | 100.0% (6) | 1 |
-| `actor_type` | Type of the issuing actor. | 100.0% (6) | 1 |
-| `jurisdiction` | Level of the issuer: DE, a state (ISO 3166-2), EU or INT. | 100.0% (6) | 1 |
-| `url` | URL of the press release. | 100.0% (6) | 6 |
-| `canonical_url` | Canonical URL declared by the page. | 100.0% (6) | 6 |
-| `title` | Title of the press release. | 100.0% (6) | 6 |
-| `published_at` | Publication time (UTC). | 100.0% (6) | 6 |
-| `feed_categories` | Categories of the item in the feed. | 100.0% (6) | 2 |
-| `content_basis` | Text available for the annotation. | 100.0% (6) | 1 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (7) | 7 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (7) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (7) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (7) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (7) | 7 |
+| `source_id` | Id of the source (chart, API, configuration file, outlet or press source). | 100.0% (7) | 1 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (7) | 7 |
+| `license` | License or terms of the source. | 100.0% (7) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (7) | 1 |
+| `press_source_id` | Id of the press source. | 100.0% (7) | 1 |
+| `actor_type` | Type of the issuing actor. | 100.0% (7) | 1 |
+| `jurisdiction` | Level of the issuer: DE, a state (ISO 3166-2), EU or INT. | 100.0% (7) | 1 |
+| `url` | URL of the press release. | 100.0% (7) | 7 |
+| `canonical_url` | Canonical URL declared by the page. | 100.0% (7) | 7 |
+| `title` | Title of the press release. | 100.0% (7) | 7 |
+| `published_at` | Publication time (UTC). | 100.0% (7) | 7 |
+| `feed_categories` | Categories of the item in the feed. | 100.0% (7) | 2 |
+| `content_basis` | Text available for the annotation. | 100.0% (7) | 1 |
 
 </details>
 
@@ -463,42 +463,42 @@ The table lists the variables that carry content and the dataset (table) that st
 
 | Field | Description | Filled | Distinct values |
 |---|---|---|---|
-| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (3,150) | 3,150 |
-| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (3,150) | 1 |
-| `dataset` | Name of the dataset. | 100.0% (3,150) | 1 |
-| `schema_version` | Version of the record schema. | 100.0% (3,150) | 1 |
-| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (3,150) | 315 |
-| `source_id` | Id of the source (chart, API, configuration file, outlet or press source). | 100.0% (3,150) | 26 |
-| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (3,150) | 3,150 |
-| `license` | License or terms of the source. | 100.0% (3,150) | 1 |
-| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (3,150) | 1 |
-| `item_dataset` | Dataset of the annotated item. | 100.0% (3,150) | 2 |
-| `item_id` | record_id of the annotated item. | 100.0% (3,150) | 3,150 |
-| `model` | Gemini model that produced the labels. | 100.0% (3,150) | 2 |
-| `extraction_hash` | Hash of the prompt, response schema and model settings. Labels with the same hash were produced under the same conditions. | 100.0% (3,150) | 4 |
-| `content_basis` | Text the model saw: title only, title and teaser, or lead text. | 100.0% (3,150) | 3 |
-| `is_pop_culture` | Whether the item is about popular or everyday culture. | 100.0% (3,150) | 2 |
-| `domain` | Main field of the item. | 100.0% (3,150) | 26 |
-| `domains_secondary` | Further fields of the item. | 58.3% (1,838) | 26 |
-| `issue_detail` | Specific subject in a few words. | 94.3% (2,970) | 2,782 |
-| `article_type` | Form of the item. | 100.0% (3,150) | 13 |
-| `works` | Works the item refers to, with kind, role and tone. | 35.7% (1,125) | 1,855 |
-| `people` | Public figures and music groups with a German Wikipedia article, with role and tone. | 56.2% (1,769) | 2,774 |
-| `unresolved_person_count` | Number of named persons without a German Wikipedia article; their names are not stored. | 100.0% (3,150) | 10 |
-| `products` | Brands, products and services with category and role. | 4.7% (147) | 200 |
-| `platforms` | Platforms the item refers to. | 20.9% (659) | 32 |
-| `purchase_recommendation` | Whether the item recommends buying, booking or subscribing to something. | 100.0% (3,150) | 2 |
-| `sponsored` | Whether the item is marked as advertisement, sponsored or with affiliate links. | 100.0% (3,150) | 2 |
-| `lifestyle_advice` | Topics on which the item gives advice on a way of living. | 15.6% (491) | 23 |
-| `family_forms` | Forms of family or relationship the item depicts, with the tone of their presentation. | 7.0% (222) | 11 |
-| `stances` | Opinions on fixed targets, with stance and holder. | 5.9% (187) | 125 |
-| `promoted_values` | Values the item presents as desirable (Schwartz). | 24.4% (768) | 10 |
-| `generations` | Generations the item addresses or discusses. | 2.3% (72) | 6 |
-| `content_origin_countries` | Countries of origin of the works and people of the item (ISO 3166-1 alpha-2). | 85.7% (2,700) | 72 |
-| `overall_tone` | Overall tone of the item. | 100.0% (3,150) | 4 |
-| `reports_controversy` | Whether the item reports a scandal, shitstorm, boycott or public dispute. | 100.0% (3,150) | 2 |
-| `upcoming_events` | Future events with type and date. | 8.9% (280) | 207 |
-| `communication_type` | Purpose of a press release; 'Not applicable' for news. | 100.0% (3,150) | 4 |
+| `record_id` | Stable id of the item. Together with revision it identifies a record. | 100.0% (3,500) | 3,500 |
+| `revision` | 0 for the first observation; incremented each time the source changes the item. | 100.0% (3,500) | 1 |
+| `dataset` | Name of the dataset. | 100.0% (3,500) | 1 |
+| `schema_version` | Version of the record schema. | 100.0% (3,500) | 1 |
+| `observed_at` | UTC time at which the pipeline observed this version of the item. Filtering observed_at <= t gives the state of knowledge at time t. | 100.0% (3,500) | 350 |
+| `source_id` | Id of the source (chart, API, configuration file, outlet or press source). | 100.0% (3,500) | 26 |
+| `source_url` | URL of the item or of the API resource it was read from. | 100.0% (3,500) | 3,500 |
+| `license` | License or terms of the source. | 100.0% (3,500) | 1 |
+| `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (3,500) | 1 |
+| `item_dataset` | Dataset of the annotated item. | 100.0% (3,500) | 2 |
+| `item_id` | record_id of the annotated item. | 100.0% (3,500) | 3,500 |
+| `model` | Gemini model that produced the labels. | 100.0% (3,500) | 2 |
+| `extraction_hash` | Hash of the prompt, response schema and model settings. Labels with the same hash were produced under the same conditions. | 100.0% (3,500) | 5 |
+| `content_basis` | Text the model saw: title only, title and teaser, or lead text. | 100.0% (3,500) | 3 |
+| `is_pop_culture` | Whether the item is about popular or everyday culture. | 100.0% (3,500) | 2 |
+| `domain` | Main field of the item. | 100.0% (3,500) | 26 |
+| `domains_secondary` | Further fields of the item. | 58.1% (2,032) | 26 |
+| `issue_detail` | Specific subject in a few words. | 94.5% (3,309) | 3,086 |
+| `article_type` | Form of the item. | 100.0% (3,500) | 13 |
+| `works` | Works the item refers to, with kind, role and tone. | 35.3% (1,235) | 2,017 |
+| `people` | Public figures and music groups with a German Wikipedia article, with role and tone. | 56.0% (1,959) | 3,027 |
+| `unresolved_person_count` | Number of named persons without a German Wikipedia article; their names are not stored. | 100.0% (3,500) | 10 |
+| `products` | Brands, products and services with category and role. | 4.4% (153) | 205 |
+| `platforms` | Platforms the item refers to. | 20.9% (730) | 32 |
+| `purchase_recommendation` | Whether the item recommends buying, booking or subscribing to something. | 100.0% (3,500) | 2 |
+| `sponsored` | Whether the item is marked as advertisement, sponsored or with affiliate links. | 100.0% (3,500) | 2 |
+| `lifestyle_advice` | Topics on which the item gives advice on a way of living. | 15.5% (544) | 23 |
+| `family_forms` | Forms of family or relationship the item depicts, with the tone of their presentation. | 7.1% (248) | 11 |
+| `stances` | Opinions on fixed targets, with stance and holder. | 5.7% (201) | 132 |
+| `promoted_values` | Values the item presents as desirable (Schwartz). | 24.0% (839) | 10 |
+| `generations` | Generations the item addresses or discusses. | 2.2% (78) | 6 |
+| `content_origin_countries` | Countries of origin of the works and people of the item (ISO 3166-1 alpha-2). | 86.4% (3,024) | 75 |
+| `overall_tone` | Overall tone of the item. | 100.0% (3,500) | 4 |
+| `reports_controversy` | Whether the item reports a scandal, shitstorm, boycott or public dispute. | 100.0% (3,500) | 2 |
+| `upcoming_events` | Future events with type and date. | 9.1% (319) | 232 |
+| `communication_type` | Purpose of a press release; 'Not applicable' for news. | 100.0% (3,500) | 4 |
 
 </details>
 <!-- DATASET_OVERVIEW_END -->

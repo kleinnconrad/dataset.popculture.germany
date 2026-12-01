@@ -396,6 +396,10 @@
 "2026-11-24": {"data": {"parser": 2}, "first_seen": "2026-11-27", "hash": "6679823b1b3c1f84", "last_seen": "2026-11-27", "revision": 0},
 "2026-11-25": {"data": {"parser": 2}, "first_seen": "2026-11-27", "hash": "18f474686d8c37ec", "last_seen": "2026-11-27", "revision": 0},
 "2026-11-26": {"data": {"parser": 2}, "first_seen": "2026-11-27", "hash": "b4cecb81464d795b", "last_seen": "2026-11-27", "revision": 0},
-"days": {"data": {"last_day": "2026-11-26", "missing": []}, "first_seen": "2026-10-28", "hash": "days", "last_seen": "2026-11-27", "revision": 0}
+"2026-11-27": {"data": {"parser": 2}, "first_seen": "2026-12-01", "hash": "6726c530ca735e19", "last_seen": "2026-12-01", "revision": 0},
+"2026-11-28": {"data": {"parser": 2}, "first_seen": "2026-12-01", "hash": "746305aac585a9eb", "last_seen": "2026-12-01", "revision": 0},
+"2026-11-29": {"data": {"parser": 2}, "first_seen": "2026-12-01", "hash": "70abec695ace12c9", "last_seen": "2026-12-01", "revision": 0},
+"2026-11-30": {"data": {"parser": 2}, "first_seen": "2026-12-01", "hash": "e9a9a1d06d7950dc", "last_seen": "2026-12-01", "revision": 0},
+"days": {"data": {"last_day": "2026-11-30", "missing": []}, "first_seen": "2026-10-28", "hash": "days", "last_seen": "2026-12-01", "revision": 0}
 }
 }
