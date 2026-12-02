@@ -391,6 +391,33 @@ feeds = ["https://www1.wdr.de/radio/1live/musik/uebersicht-einslive-100.feed"]
 fetch_pages = false
 added = 2026-11-01
 
+# source review 2026-12-02: admitted from the excluded candidates; feeds: 7 recent items; TDM reservation in natural language, therefore fetch_pages = false
+[[outlet]]
+id = "puls"
+name = "PULS (BR)"
+homepage = "https://www.br.de/puls/"
+outlet_type = "public_youth_media"
+owner_group = "public"
+home_state = "DE-BY"
+audience = "youth"
+paywall_model = "free"
+feeds = ["https://www.br.de/puls/puls-homepage100~rss.xml"]
+fetch_pages = false
+added = 2026-12-02
+
+# source review 2026-12-02: admitted from the excluded candidates; feeds: 89 recent items; no TDM reservation found
+[[outlet]]
+id = "deutschlandfunk_nova"
+name = "Deutschlandfunk Nova"
+homepage = "https://www.deutschlandfunknova.de/"
+outlet_type = "public_youth_media"
+owner_group = "public"
+audience = "youth"
+paywall_model = "free"
+feeds = ["https://www.deutschlandfunknova.de/feeds/index"]
+fetch_pages = true
+added = 2026-12-02
+
 # =============================================================================
 # Press releases of the culture industry
 # =============================================================================
@@ -417,6 +444,17 @@ jurisdiction = "DE"
 feeds = ["https://for-the-recorded.podigee.io/feed/mp3/"]
 fetch_pages = true
 added = 2026-11-01
+
+# source review 2026-12-02: admitted from the excluded candidates; feeds: 9 recent items; no TDM reservation found
+[[press_source]]
+id = "boersenverein"
+name = "Börsenverein des Deutschen Buchhandels"
+homepage = "https://www.boersenverein.de/"
+actor_type = "industry_association"
+jurisdiction = "DE"
+feeds = ["https://www.boersenverein.de/.rss"]
+fetch_pages = true
+added = 2026-12-02
 
 # =============================================================================
 # Candidates that were checked and not admitted
@@ -650,39 +688,12 @@ audience = "men"
 paywall_model = "free"
 
 [[excluded]]
-id = "puls"
-name = "PULS (BR)"
-homepage = "https://www.br.de/puls/"
-status = "unchecked"
-reason = "not checked yet"
-checked = 2026-10-28
-kind = "outlet"
-outlet_type = "public_youth_media"
-owner_group = "public"
-home_state = "DE-BY"
-audience = "youth"
-paywall_model = "free"
-
-[[excluded]]
-id = "deutschlandfunk_nova"
-name = "Deutschlandfunk Nova"
-homepage = "https://www.deutschlandfunknova.de/"
-status = "unchecked"
-reason = "not checked yet"
-checked = 2026-10-28
-kind = "outlet"
-outlet_type = "public_youth_media"
-owner_group = "public"
-audience = "youth"
-paywall_model = "free"
-
-[[excluded]]
 id = "deutschlandfunk_kultur"
 name = "Deutschlandfunk Kultur"
 homepage = "https://www.deutschlandfunkkultur.de/"
-status = "unchecked"
-reason = "not checked yet"
-checked = 2026-10-28
+status = "no_feed"
+reason = "no readable feed (https://www.deutschlandfunkkultur.de/: invalid; https://www.deutschlandfunkkultur.de/godzilla-minus-zero-und-wieder-kommt-die-atom-echse-und-macht-alles-kaputt-100.html: invalid; https://ondemand-mp3.dradio.de/file/dradio/2026/11/05/godzill)"
+checked = 2026-12-02
 kind = "outlet"
 outlet_type = "public_broadcaster_national"
 owner_group = "public"
@@ -690,23 +701,12 @@ focus = "Art, stage and museums"
 paywall_model = "free"
 
 [[excluded]]
-id = "boersenverein"
-name = "Börsenverein des Deutschen Buchhandels"
-homepage = "https://www.boersenverein.de/"
-status = "unchecked"
-reason = "not checked yet"
-checked = 2026-10-28
-kind = "press_source"
-actor_type = "industry_association"
-jurisdiction = "DE"
-
-[[excluded]]
 id = "ffa"
 name = "Filmförderungsanstalt (FFA)"
 homepage = "https://www.ffa.de/"
-status = "unchecked"
-reason = "not checked yet"
-checked = 2026-10-28
+status = "no_feed"
+reason = "no readable feed (no feed link on the homepage)"
+checked = 2026-12-02
 kind = "press_source"
 actor_type = "public_agency"
 jurisdiction = "DE"
@@ -715,9 +715,9 @@ jurisdiction = "DE"
 id = "zdf_presse"
 name = "ZDF Presseportal"
 homepage = "https://presseportal.zdf.de/"
-status = "unchecked"
-reason = "not checked yet"
-checked = 2026-10-28
+status = "no_feed"
+reason = "no readable feed (no feed link on the homepage)"
+checked = 2026-12-02
 kind = "press_source"
 actor_type = "broadcaster"
 jurisdiction = "DE"
@@ -726,9 +726,9 @@ jurisdiction = "DE"
 id = "prosiebensat1"
 name = "ProSiebenSat.1 Media"
 homepage = "https://www.prosiebensat1.com/"
-status = "unchecked"
-reason = "not checked yet"
-checked = 2026-10-28
+status = "no_feed"
+reason = "no readable feed (no feed link on the homepage)"
+checked = 2026-12-02
 kind = "press_source"
 actor_type = "broadcaster"
 jurisdiction = "DE"
