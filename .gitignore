@@ -31,3 +31,4 @@ build/
 
 # Weekly indicators built by scripts/build_weekly.py
 features/
+.claude/cache/
