@@ -54,7 +54,7 @@ def test_summary_lists_collectors_charts_feeds_and_claude_cost() -> None:
     assert "**Charts:** 12 read, 9 changed lists stored, 0 not due, 1 failed." in text
     assert "- `wikimedia.top_articles_germany`: HTTP 500" in text
     assert "25 annotated, 156 stored without labels" in text
-    assert "estimated cost $0.12 at the list prices of claude-sonnet-5-6" in text
+    assert "estimated cost $0.12 at the prices of claude-sonnet-5-6" in text
 
 
 def test_window_summarizes_the_runs_of_the_last_day(tmp_path: Path) -> None:
@@ -89,3 +89,9 @@ def test_main_writes_the_summary_file(tmp_path: Path) -> None:
     text = output.read_text(encoding="utf-8")
     assert "German pop culture pipeline: **success**" in text
     assert "**Last 24 hours:** 2 runs" in text
+
+
+def test_answers_of_message_batches_cost_half() -> None:
+    usage = {"calls": 1, "output_tokens": 1_000_000}
+    counters = {"annotation_model": "claude-sonnet-5-6", "annotation_usage": usage, "annotation_batch_usage": usage}
+    assert run_summary.annotation_cost(counters) == pytest.approx(10.00 + 5.00)
