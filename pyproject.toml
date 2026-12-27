@@ -5,10 +5,10 @@ description = "A long-term dataset of German pop culture (charts and rankings, a
 requires-python = ">=3.11"
 # Same versions as in dataset.economics.germany and dataset.sociodemographics.germany, so that the shared modules run on a tested set
 dependencies = [
+    "anthropic==2.25.0",
     "beautifulsoup4==4.15.0",
     "defusedxml==0.7.1",
     "feedparser==6.0.14",
-    "google-genai==3.12.0",
     "httpx==0.29.0",
     "pydantic==2.14.4",
     "python-dotenv==1.2.4",

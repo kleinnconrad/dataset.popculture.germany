@@ -22,9 +22,9 @@ ENTRY = {
                                 "charts_failed": 1, "failed": {"wikimedia.top_articles_germany": "HTTP 500"}}},
         "feeds": {"status": "ok", "records": {"news_items": 180, "press_releases": 1, "text_annotations": 25},
                   "counters": {"items_new": 181, "sources_ok": 22, "annotated": 25, "beyond_cap": 156,
-                               "not_annotated": 0, "gemini_model": "gemini-2.5-flash",
-                               "gemini_usage": {"calls": 3, "prompt_tokens": 9_000, "output_tokens": 10_500,
-                                                "thinking_tokens": 0, "total_tokens": 19_500}}},
+                               "not_annotated": 0, "annotation_model": "claude-sonnet-5-6",
+                               "annotation_usage": {"calls": 3, "input_tokens": 9_000, "output_tokens": 10_500,
+                                                "thinking_tokens": 0}}},
         "entities": {"status": "failed", "error": "RegistryError: duplicate ids"},
     },
 }
@@ -36,14 +36,14 @@ def write_log(tmp_path: Path, *entries: dict) -> Path:
     return path
 
 
-def test_gemini_cost_uses_the_list_prices_of_the_model() -> None:
-    usage = {"prompt_tokens": 1_000_000, "output_tokens": 600_000, "thinking_tokens": 400_000}
-    assert run_summary.gemini_cost("gemini-2.5-flash", usage) == pytest.approx(0.30 + 2.50)
-    assert run_summary.gemini_cost("gemini-2.5-flash-lite", usage) == pytest.approx(0.10 + 0.40)
-    assert run_summary.gemini_cost("other-model", usage) is None
+def test_claude_cost_uses_the_list_prices_of_the_model() -> None:
+    usage = {"input_tokens": 1_000_000, "cache_write_tokens": 1_000_000, "cache_read_tokens": 1_000_000,
+             "output_tokens": 1_000_000, "thinking_tokens": 400_000}
+    assert run_summary.claude_cost("claude-sonnet-5-6", usage) == pytest.approx(2.00 + 2.50 + 0.10 + 10.00)
+    assert run_summary.claude_cost("other-model", usage) is None
 
 
-def test_summary_lists_collectors_charts_feeds_and_gemini_cost() -> None:
+def test_summary_lists_collectors_charts_feeds_and_claude_cost() -> None:
     text = run_summary.build_summary(ENTRY, "failure", "https://github.com/run/1", "owner")
 
     assert text.startswith("@owner German pop culture pipeline: **failure**")
@@ -54,7 +54,7 @@ def test_summary_lists_collectors_charts_feeds_and_gemini_cost() -> None:
     assert "**Charts:** 12 read, 9 changed lists stored, 0 not due, 1 failed." in text
     assert "- `wikimedia.top_articles_germany`: HTTP 500" in text
     assert "25 annotated, 156 stored without labels" in text
-    assert "estimated cost $0.03 at the list prices of gemini-2.5-flash" in text
+    assert "estimated cost $0.12 at the list prices of claude-sonnet-5-6" in text
 
 
 def test_window_summarizes_the_runs_of_the_last_day(tmp_path: Path) -> None:
@@ -67,7 +67,7 @@ def test_window_summarizes_the_runs_of_the_last_day(tmp_path: Path) -> None:
     text = run_summary.build_summary(ENTRY, "success", None, None, window, 24)
 
     assert len(window) == 2
-    assert "**Last 24 hours:** 2 runs, 2 with failed collectors; Gemini 6 calls, estimated cost $0.06." in text
+    assert "**Last 24 hours:** 2 runs, 2 with failed collectors; Claude 6 calls, estimated cost $0.25." in text
     assert "chart_snapshots 18" in text
 
 

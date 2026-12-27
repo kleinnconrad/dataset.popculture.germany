@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'normal: collect and commit the data; backfill: import the history that the sources keep (daily charts up to a year, pageviews) without the run intervals and commit it; shadow: collect into a temporary folder and upload it as an artifact; dry-run: run the collectors without writing data, feeds without pages and Gemini'
+        description: 'normal: collect and commit the data; backfill: import the history that the sources keep (daily charts up to a year, pageviews) without the run intervals and commit it; shadow: collect into a temporary folder and upload it as an artifact; dry-run: run the collectors without writing data, feeds without pages and Claude'
         type: choice
         options:
           - normal
@@ -25,7 +25,7 @@ on:
         required: false
         default: ''
       max_annotations:
-        description: 'Maximum number of news articles and press releases annotated with Gemini; empty uses the default of 350'
+        description: 'Maximum number of news articles and press releases annotated with Claude; empty uses the default of 350'
         type: string
         required: false
         default: ''
@@ -74,7 +74,7 @@ jobs:
 
     - name: Execute Pipeline
       env:
-        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       run: |
         case "$MODE" in
           normal) uv run python src/main.py ;;
