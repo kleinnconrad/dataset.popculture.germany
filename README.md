@@ -1,7 +1,7 @@
 # German Pop Culture Dataset
 [![CI](https://github.com/kleinnconrad/dataset.popculture.germany/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kleinnconrad/dataset.popculture.germany/actions/workflows/ci.yml)
 
-A dataset of the state of German pop culture, week by week: what people listen to, watch, read, play and search for, which artists, shows, films, festivals and products the media push, which ways of living they recommend, and which opinions pop culture voices on politics (e.g. the Bundeswehr), religion, family, marriage, children and alternative lifestyles. A pipeline in GitHub Actions runs twice a week (Tuesdays and Fridays) for at most 30 minutes. It stores volatile sources as they change (music, podcast, app, book and audiobook charts, trending searches, the most viewed Wikipedia articles), keeps a stable backbone of daily Wikipedia views of 215 registered artists, shows, festivals, brands, institutions and concepts since 2015, and collects the pop culture news of German outlets and the press releases of industry associations, labelled with Google Gemini (`gemini-3.5-flash-lite`). Everything is stored as partitioned JSON files in this repository and can be correlated with the other datasets of this series.
+A dataset of the state of German pop culture, week by week: what people listen to, watch, read, play and search for, which artists, shows, films, festivals and products the media push, which ways of living they recommend, and which opinions pop culture voices on politics (e.g. the Bundeswehr), religion, family, marriage, children and alternative lifestyles. A pipeline in GitHub Actions runs twice a week (Tuesdays and Fridays). It stores volatile sources as they change (music, podcast, app, book and audiobook charts, trending searches, the most viewed Wikipedia articles), keeps a stable backbone of daily Wikipedia views of 215 registered artists, shows, festivals, brands, institutions and concepts since 2015, and collects the pop culture news of German outlets and the press releases of industry associations, labelled with Claude (`claude-sonnet-5-6`). Everything is stored as partitioned JSON files in this repository and can be correlated with the other datasets of this series.
 
 The repository [kleinnconrad/dataset.monitoring](https://github.com/kleinnconrad/dataset.monitoring) monitors this dataset together with the other dataset repositories. Its [site](https://kleinnconrad.github.io/dataset.monitoring/), rebuilt once a week, shows whether each pipeline is healthy and up to date, lists the tables with their columns, and runs SQL queries in the browser on the records of the last 14 days; the tables of this dataset are in the schema `popculture`.
 
@@ -105,7 +105,7 @@ The table lists the variables that carry content and the dataset (table) that st
 | `wikipedia_pageviews` | 1,935 | 1,935 | 9 | 2026-10-28 to 2026-12-22 | Daily views of the German Wikipedia article of a registered entity. |
 | `news_items` | 19,088 | 19,057 | 17 | 2026-10-30 to 2026-12-25 | Metadata of one news article. The text is not stored. |
 | `press_releases` | 18 | 18 | 11 | 2026-11-10 to 2026-12-22 | Metadata of one press release. The text is not stored. |
-| `text_annotations` | 5,950 | 5,950 | 17 | 2026-10-30 to 2026-12-25 | Gemini labels of one news article or press release. |
+| `text_annotations` | 5,950 | 5,950 | 17 | 2026-10-30 to 2026-12-25 | Labels of one news article or press release, assigned by a language model. |
 
 **Runs**
 
@@ -477,7 +477,7 @@ The table lists the variables that carry content and the dataset (table) that st
 | `backfilled` | True if the item is older than the start of collection for its dataset, so that observed_at does not reflect when it became public. | 100.0% (5,950) | 1 |
 | `item_dataset` | Dataset of the annotated item. | 100.0% (5,950) | 2 |
 | `item_id` | record_id of the annotated item. | 100.0% (5,950) | 5,943 |
-| `model` | Gemini model that produced the labels. | 100.0% (5,950) | 2 |
+| `model` | Language model that produced the labels. | 100.0% (5,950) | 2 |
 | `extraction_hash` | Hash of the prompt, response schema and model settings. Labels with the same hash were produced under the same conditions. | 100.0% (5,950) | 8 |
 | `content_basis` | Text the model saw: title only, title and teaser, or lead text. | 100.0% (5,950) | 3 |
 | `is_pop_culture` | Whether the item is about popular or everyday culture. | 100.0% (5,950) | 2 |
@@ -516,13 +516,13 @@ The table lists the variables that carry content and the dataset (table) that st
 | `wikipedia_pageviews` | Daily views of the German Wikipedia articles of the registered entities, since July 2015 | Wikimedia | day series |
 | `news_items` | Metadata of pop culture articles of German news outlets, tabloids, celebrity, music, film, games and lifestyle magazines and media trade publications | RSS feeds, news sitemaps, article pages | event |
 | `press_releases` | Metadata of press releases of pop culture industry associations, broadcasters and companies | RSS feeds | event |
-| `text_annotations` | Gemini labels of up to 350 news articles and press releases per run (press releases first): fields, works, people, products and platforms, purchase recommendations, lifestyle advice, forms of family, opinions on fixed targets, values, generations, tone, controversy and upcoming events | Gemini | event |
+| `text_annotations` | Claude labels of up to 350 news articles and press releases per run (press releases first): fields, works, people, products and platforms, purchase recommendations, lifestyle advice, forms of family, opinions on fixed targets, values, generations, tone, controversy and upcoming events | Claude | event |
 
 **Fields of every record:** `record_id`, `revision`, `dataset`, `schema_version`, `observed_at`, `source_id`, `source_url`, `license`, `backfilled`. All other fields are defined with descriptions in [src/schema.py](src/schema.py); the design, the vocabularies and the known data issues are described in [project_architecture.md](project_architecture.md).
 
 **Point-in-time correctness.** `observed_at` is the time at which the pipeline observed the item. Filtering `observed_at <= t` gives the state of knowledge at time t. Records of items that are older than the start of collection (the history of the pageviews and of the daily top lists at their first observation) have `backfilled: true`.
 
-**No full texts, no private persons.** News articles and press releases are stored as titles, URLs, metadata and derived variables; the lead text that Gemini reads is not stored. People in the annotations are stored only if they have an article in the German Wikipedia, by its Wikidata id and title; the names of other persons are not stored, only counted. Author names are not stored.
+**No full texts, no private persons.** News articles and press releases are stored as titles, URLs, metadata and derived variables; the lead text that Claude reads is not stored. People in the annotations are stored only if they have an article in the German Wikipedia, by its Wikidata id and title; the names of other persons are not stored, only counted. Author names are not stored.
 
 **Annotated sample.** Every new pop culture item of a run is stored in `news_items` or `press_releases`. Up to 350 of them are annotated per run, about 700 per week: all press releases, then news items in turns across the outlets, newest first. The other items are stored from the feed data without labels, so that the item counts per outlet stay complete and the annotated sample can be weighted against them.
 
@@ -565,7 +565,7 @@ The volatile lists show what is popular now; they do not show the same things ov
 
 Both are labelled in `text_annotations`; the field `item_dataset` tells which of the two an annotation belongs to. The prefilter of general outlets is broad, so `is_pop_culture` is false for some annotated items; filter on it before counting.
 
-**People in the annotations.** Gemini names the public figures of a text; the pipeline looks the names up in the German Wikipedia (through redirects, without disambiguation pages and redirects to sections of other articles). Found people are stored with the Wikidata id and title of their article, their role and the tone of the item toward them; the others are only counted in `unresolved_person_count`. The Wikidata id links them to the registry, to the pageviews and to the politicians of dataset.politics.germany.
+**People in the annotations.** Claude names the public figures of a text; the pipeline looks the names up in the German Wikipedia (through redirects, without disambiguation pages and redirects to sections of other articles). Found people are stored with the Wikidata id and title of their article, their role and the tone of the item toward them; the others are only counted in `unresolved_person_count`. The Wikidata id links them to the registry, to the pageviews and to the politicians of dataset.politics.germany.
 
 **Opinions.** `stances` records opinions on 62 fixed targets with the evaluation (favorable, unfavorable, neutral or balanced, mixed) and the holder (author or outlet, celebrity or influencer, fans or audience, ordinary people, expert or institution, politician). Fixed targets make the opinions countable and comparable over time; the full list is `StanceTarget` in [src/schema.py](src/schema.py).
 
@@ -746,7 +746,7 @@ erDiagram
     text_annotations {
         string item_dataset "news_items or press_releases"
         string item_id FK "record_id of the item"
-        string model "Gemini model"
+        string model "Language model"
         string extraction_hash "hash of prompt, schema and settings"
         string content_basis "text the model saw"
         bool is_pop_culture "item is about pop culture"
@@ -820,7 +820,7 @@ One record per dataset. The examples are linked:
 - **Entity:** the entity `helene_fischer` appears in `entities` and in `wikipedia_pageviews` (`entity_id`).
 - **Chart:** the chart `apple.music_top_songs` appears in `chart_catalog` and in `chart_snapshots` (`chart_id`).
 
-The records of `chart_snapshots`, `chart_catalog`, `entities`, `news_items` and `press_releases` were written by test runs of the pipeline on 2026-10-28 (the press release with a longer lookback, so it is older than the start of collection and `backfilled`); `entries` is shortened to the first three positions. The pageviews example is built from a response of the Wikimedia Pageviews API of the same day, which the test environment could reach only outside the pipeline. The annotation example was written by hand in the format of the pipeline, because the test run had no Gemini key; it shows the structure of the labels, not an output of Gemini. The values are formatted for reading; in the data files each record is one line.
+The records of `chart_snapshots`, `chart_catalog`, `entities`, `news_items` and `press_releases` were written by test runs of the pipeline on 2026-10-28 (the press release with a longer lookback, so it is older than the start of collection and `backfilled`); `entries` is shortened to the first three positions. The pageviews example is built from a response of the Wikimedia Pageviews API of the same day, which the test environment could reach only outside the pipeline. The annotation example was written by hand in the format of the pipeline, because the test run had no API key; it shows the structure of the labels, not an output of a model. The values are formatted for reading; in the data files each record is one line.
 
 <details>
 <summary><code>chart_snapshots</code>: the most played songs on Apple Music in Germany on 2026-10-28 (entries shortened)</summary>
@@ -1110,7 +1110,7 @@ sequenceDiagram
     participant Run as main.py / pipeline.py
     participant Charts as Apple / Google Trends / Wikimedia
     participant Web as Feeds and pages
-    participant Gemini as Gemini API
+    participant Claude as Claude API
     participant Wiki as Wikipedia / Wikimedia
     participant Store as storage.py / state.py
 
@@ -1121,8 +1121,8 @@ sequenceDiagram
     Run->>Web: Feeds and news sitemaps of all due sources
     loop Up to 350 new items (press releases first), in turns across the sources
         Run->>Web: Article page (metadata, lead text), where permitted
-        Run->>Gemini: Batches of 10 items, up to 4 at the same time
-        Gemini-->>Run: Labels per item
+        Run->>Claude: One message batch with 10 items per request
+        Claude-->>Run: Labels per item
         Run->>Wiki: Named people resolved to German Wikipedia articles
         Run->>Store: Items and annotations
     end
@@ -1133,7 +1133,7 @@ sequenceDiagram
 
 The charts run first, because they show only their current state; the feeds follow, because news items leave the feeds after a few hours or days; the pageviews can be fetched by any later run, because Wikimedia keeps the history. `wikipedia_pageviews` runs once a week, six days or more after its last complete run.
 
-**Run deadline.** The collectors start no new work 25 minutes after the start of the run (`RUN_DEADLINE_MINUTES`), so that the workflow commits the data before its timeout of 30 minutes. A collector that stops at the deadline has the status `partial` and continues in the next run; a collector that has not started by then is skipped. Items of the feeds that are not annotated by the deadline are stored without labels.
+**Run deadline.** The collectors start no new work 25 minutes after the start of the run (`RUN_DEADLINE_MINUTES`), so that the workflow commits the data before its timeout of 130 minutes. The time spent waiting for the message batch of the annotation (at most 60 minutes, and 10 to cancel it) is added to the deadline, and the labels of prepared items may be requested for 10 more minutes. A collector that stops at the deadline has the status `partial` and continues in the next run; a collector that has not started by then is skipped. Items of the feeds that are not annotated by the deadline are stored without labels.
 
 Each collector runs in isolation: a failure is logged in `data/state/collectors.json` and the run log, the other collectors continue, and the data already written is kept. The run then ends with exit code 1, so that the workflow fails visibly.
 
@@ -1158,8 +1158,8 @@ news = duckdb.sql("select * from read_json('data/news_items/**/*.json', hive_par
 
 | Workflow | Schedule | Purpose |
 |---|---|---|
-| `pipeline.yml` | Tuesdays and Fridays, 02:07 Europe/Berlin | Runs the due collectors (timeout 30 minutes), updates the overview and commits `data/` and `README.md` |
-| `notify.yml` | After each `normal` or `backfill` run of `pipeline.yml` | Posts a summary of the run (status and records per collector, changed and failed charts, annotated items, Gemini tokens and estimated cost) as a commit comment that mentions the repository owner |
+| `pipeline.yml` | Tuesdays and Fridays, 02:07 Europe/Berlin | Runs the due collectors (timeout 130 minutes), updates the overview and commits `data/` and `README.md` |
+| `notify.yml` | After each `normal` or `backfill` run of `pipeline.yml` | Posts a summary of the run (status and records per collector, changed and failed charts, annotated items, Claude tokens and estimated cost) as a commit comment that mentions the repository owner |
 | `source_review.yml` | First day of every month, 07:17 Europe/Berlin | Checks the sources, charts, chart providers and registry titles and proposes changes of `config/sources.toml` as a pull request |
 | `ci.yml` | Pull requests, pushes to `main` | Lint, tests and commit message checks |
 
@@ -1168,7 +1168,7 @@ news = duckdb.sql("select * from read_json('data/news_items/**/*.json', hive_par
 **Source review.** `source_review.yml` (code in [src/source_review.py](src/source_review.py)) proposes changes of `config/sources.toml` as a pull request from the branch `source-review`; they take effect when the pull request is merged. The description lists every change with its reason.
 - **Removals:** sources that are `blocked` or `tdm_reserved`, that are `broken` and still fail, that have no working feed left, whose robots.txt requires a crawl delay above 120 seconds, or that yielded no pop culture item in 90 days. A removed source keeps its entry with `removed` and `removed_reason`. To keep a source with low yield, set `keep = true` in its entry.
 - **Fixes:** feeds that return HTTP 404 or 410, are disallowed by robots.txt or whose newest item is older than 180 days are removed; feeds that moved permanently get their new URL. Page fetching is turned off where robots.txt states a TDM reservation in natural language or requires a crawl delay above 10 seconds.
-- **Additions:** the candidates of the `[[excluded]]` entries with a temporary status (`unchecked`, `no_feed`, `inactive`, `robots`) are checked again with the fetch rules of the pipeline: readable robots.txt, no TDM reservation, no bot protection, a feed with recent items (outlets: at least three in 30 days, press sources: one in 60 days). The description quotes the clauses on reuse and text and data mining of the imprint of every addition, so that the terms can be read before the pull request is merged; a natural-language TDM reservation in the imprint sets `fetch_pages = false`. At most five sources are added per review. The review uses no Gemini requests.
+- **Additions:** the candidates of the `[[excluded]]` entries with a temporary status (`unchecked`, `no_feed`, `inactive`, `robots`) are checked again with the fetch rules of the pipeline: readable robots.txt, no TDM reservation, no bot protection, a feed with recent items (outlets: at least three in 30 days, press sources: one in 60 days). The description quotes the clauses on reuse and text and data mining of the imprint of every addition, so that the terms can be read before the pull request is merged; a natural-language TDM reservation in the imprint sets `fetch_pages = false`. At most five sources are added per review. The review uses no Claude requests.
 - **Charts and registry:** the description lists charts whose list cannot be read or whose title does not match, the terms pages of the chart providers, and registry entities whose Wikipedia title redirects or no longer exists.
 
 A pull request opened with the `GITHUB_TOKEN` starts no workflows, so the review starts `ci.yml` on its branch. The next review rebuilds the branch, so merge or close the pull request before the first day of the next month. To check a new candidate by hand, start the review with the input `probe` (URLs separated by spaces): the description then shows its robots.txt, TDM reservations, feed links and imprint clauses.
@@ -1177,7 +1177,7 @@ A pull request opened with the `GITHUB_TOKEN` starts no workflows, so the review
 - `normal`: same as the scheduled run; commits the data.
 - `backfill`: imports the history that the sources keep (pageviews since July 2015, daily top lists up to a year) without the run intervals, and commits it (timeout 90 minutes).
 - `shadow`: runs on a copy of the state in a temporary folder and uploads the output as an artifact; nothing is committed.
-- `dry-run`: runs the collectors without writing any data; the feeds collector reads the feeds and sitemaps only (no article pages, no Gemini calls).
+- `dry-run`: runs the collectors without writing any data; the feeds collector reads the feeds and sitemaps only (no article pages, no Claude calls).
 
 The input `collectors` restricts a manual run to a comma-separated list of collectors, e.g. `charts`; selected collectors run even if they are not due. The input `max_annotations` changes the number of annotated items of the run.
 
@@ -1185,17 +1185,18 @@ The input `collectors` restricts a manual run to a comma-separated list of colle
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `GEMINI_API_KEY` | none | Gemini API key (required for the annotation of news and press releases) |
-| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Model for the annotation; stored in every annotation record. A Gemini 3 or later model: the requests set a thinking level, which Gemini 2.5 models reject |
-| `MAX_GEMINI_CALLS_PER_RUN` | 50 | Gemini requests per run, including retries and split batches |
+| `ANTHROPIC_API_KEY` | none | Key of the Claude API (required for the annotation of news and press releases) |
+| `CLAUDE_MODEL` | `claude-sonnet-5-6` | Model for the annotation; stored in every annotation record |
+| `MAX_CLAUDE_CALLS_PER_RUN` | 50 | Claude requests per run, including the answers of the message batch, retries and split batches |
 | `MAX_ANNOTATIONS_PER_RUN` | 350 | News articles and press releases annotated per run; further new items are stored without labels |
-| `GEMINI_CONCURRENCY` | 4 | Gemini requests sent at the same time; 1 for the free tier of the Gemini API |
+| `CLAUDE_BATCH_WAIT_MINUTES` | 60 | Minutes to wait for the answers of the Message Batches API; the open requests are then canceled and sent as normal requests |
+| `CLAUDE_CONCURRENCY` | 4 | Normal Claude requests sent at the same time |
 | `NEWS_LOOKBACK_HOURS` | 96 | Age limit of new feed and sitemap items |
 | `NEWS_FETCH_PAGES` | on | Fetch article pages for metadata and lead text |
 | `RUN_DEADLINE_MINUTES` | 25 | Minutes after the start after which the collectors start no new work (85 in `backfill` runs) |
 | `COLLECTORS` | all due | Comma-separated list of collectors to run; listed collectors run even if they are not due |
 
-**Gemini cost.** The cost depends on the number of annotated items, not on the number of runs. With 350 items per run and two runs a week, about 700 items are annotated per week in about 70 requests of ten items, with the thinking level `MINIMAL`. At the token use measured with `gemini-2.5-flash` and the list prices of `gemini-3.5-flash-lite`, which equal those of `gemini-2.5-flash` (0.30 US dollars per million input tokens, 2.50 per million output tokens), this costs about 0.01 US dollars per request, about 0.35 US dollars per run and 3 to 4 US dollars per month; `MAX_GEMINI_CALLS_PER_RUN` limits a run to about 0.60 US dollars. The run summary of `notify.yml` reports the tokens and the estimated cost of every run. `MAX_ANNOTATIONS_PER_RUN` changes the labelled share of the items; the cost changes in proportion.
+**Claude cost.** The cost depends on the number of annotated items, not on the number of runs. With 350 items per run and two runs a week, about 700 items are annotated per week in about 70 requests of ten items. In a test run of dataset.economics.germany on 2026-12-27, a request with labels of a similar size used about 5,000 input tokens, 6,000 more from the prompt cache, and 4,300 output tokens. This costs, at the list prices of `claude-sonnet-5-6` (2 US dollars per million input tokens, 10 per million output tokens) and the half price of the Message Batches API, about 0.03 US dollars per request, about 0.95 US dollars per run and 8 to 9 US dollars per month; `MAX_CLAUDE_CALLS_PER_RUN` limits a run to about 1.35 US dollars, or 2.70 US dollars if the message batch is not answered in time. The run summary of `notify.yml` reports the tokens and the estimated cost of every run. `MAX_ANNOTATIONS_PER_RUN` changes the labelled share of the items; the cost changes in proportion.
 
 The charts, entities and sources are configured in [config/charts.toml](config/charts.toml), [config/entities.toml](config/entities.toml) and [config/sources.toml](config/sources.toml). Fixed thresholds, such as the source status rules, are constants in the modules that use them.
 
@@ -1213,7 +1214,7 @@ uv run python src/source_review.py --report probe.md --probe https://www.example
 uv run python scripts/build_weekly.py                              # weekly indicators
 ```
 
-Secrets are read from a `.env` file in the repository root (`GEMINI_API_KEY=...`); the file is listed in `.gitignore`. Local runs write to `~/Downloads/german_popculture_dataset/` unless `--output-dir` is given; in GitHub Actions they write to `data/`. The collectors, in the order of a run, are `chart_catalog`, `entities`, `charts`, `feeds` and `wikipedia_pageviews`.
+Secrets are read from a `.env` file in the repository root (`ANTHROPIC_API_KEY=...`); the file is listed in `.gitignore`. Local runs write to `~/Downloads/german_popculture_dataset/` unless `--output-dir` is given; in GitHub Actions they write to `data/`. The collectors, in the order of a run, are `chart_catalog`, `entities`, `charts`, `feeds` and `wikipedia_pageviews`.
 
 ## Continuous Integration
 
@@ -1222,7 +1223,7 @@ The `CI` workflow runs on every pull request and on pushes to `main`:
 | Job | Checks |
 |---|---|
 | `Lint` | `uv.lock` matches `pyproject.toml`; `ruff check`; `actionlint` (including `shellcheck`) on the workflow files |
-| `Tests` | The tests in `tests/` on Python 3.11 and 3.14. They run offline, with a fake web and a fake Gemini client, and check that every module imports, that the configuration files are valid, that the record schema matches its snapshot and that the README matches the schema. |
+| `Tests` | The tests in `tests/` on Python 3.11 and 3.14. They run offline, with a fake web and a fake Claude client, and check that every module imports, that the configuration files are valid, that the record schema matches its snapshot and that the README matches the schema. |
 | `Conventional Commits` | Every commit of a pull request follows the Conventional Commits format (pull requests only) |
 | `CI passed` | Succeeds only if all jobs above succeeded or were skipped; use it as the required status check of `main` |
 
@@ -1236,7 +1237,7 @@ uv run pytest
 
 ## Setup
 
-1. Add the repository secret `GEMINI_API_KEY` under **Settings > Secrets and variables > Actions**.
+1. Add the repository secret `ANTHROPIC_API_KEY` under **Settings > Secrets and variables > Actions**.
 2. Under **Settings > Actions > General > Workflow permissions**, choose read and write permissions, so that the workflows can push, and allow GitHub Actions to create and approve pull requests, so that the source review can open its pull request.
 3. Start `pipeline.yml` once by hand in the mode `backfill`. It imports the pageviews of the registered entities since July 2015 and the daily top lists of Wikipedia of the last 30 days. Without the backfill, the first scheduled runs import the same history.
 
@@ -1251,4 +1252,4 @@ No license is granted for the code or the data of this repository. The data cont
 | Wikimedia Foundation, Pageviews API; Wikipedia and Wikidata | `chart_snapshots`, `wikipedia_pageviews`, the Wikidata ids of `text_annotations` | CC0 1.0 |
 | News outlets and press-release issuers listed in `config/sources.toml` | `news_items`, `press_releases` | Rights of the publishers. Only titles, URLs, metadata and derived variables are stored; the texts are not stored. |
 
-The labels in `text_annotations` were produced with Google Gemini by this project.
+The labels in `text_annotations` were produced by this project with Claude, and until 2026-12-27 with Google Gemini.
