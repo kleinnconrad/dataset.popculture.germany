@@ -10,9 +10,9 @@ dependencies = [
     "defusedxml==0.7.1",
     "feedparser==6.0.14",
     "httpx==0.29.0",
-    "httpx2==2.16.0",
+    "httpx2==2.18.2",
     "pydantic==2.14.4",
-    "python-dotenv==1.2.4",
+    "python-dotenv==1.2.5",
 ]
 
 [dependency-groups]
