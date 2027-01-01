@@ -40,6 +40,7 @@ added = 2026-10-28
 # Checked on 2026-10-28: feeds kultur (102 h), vermischtes (45 h, filtered by terms), kmpkt (youth
 # section, 1671 h); news sitemap (1000 items); robots.txt without TDM reservation; feed icon redirects
 # to the homepage and is omitted
+# source review 2027-01-01: fetch_pages = false: robots.txt states a text-and-data-mining reservation in natural language
 [[outlet]]
 id = "welt"
 name = "Die Welt"
@@ -49,7 +50,7 @@ owner_group = "Axel Springer"
 paywall_model = "mixed"
 feeds = ["https://www.welt.de/feeds/section/kultur.rss", "https://www.welt.de/feeds/section/vermischtes.rss", "https://www.welt.de/feeds/section/kmpkt.rss"]
 news_sitemap = "https://www.welt.de/sitemaps/newssitemap/newssitemap.xml"
-fetch_pages = true
+fetch_pages = false
 added = 2026-10-28
 
 # Checked on 2026-10-28: feeds Kultur (48 h), Leben (142 h), Panorama (71 h, filtered by terms); robots.txt
@@ -126,6 +127,7 @@ added = 2026-10-28
 # Checked on 2026-10-28: feeds unterhaltung (100 items, 51 h), lifestyle (2509 h), alles (1.4 h, filtered by
 # terms); news sitemap (664 items); robots.txt without TDM reservation; some feed times lie up to an hour in
 # the future and are treated as unknown
+# source review 2027-01-01: fetch_pages = false: robots.txt states a text-and-data-mining reservation in natural language
 [[outlet]]
 id = "bild"
 name = "Bild"
@@ -135,7 +137,7 @@ owner_group = "Axel Springer"
 paywall_model = "mixed"
 feeds = ["https://www.bild.de/feed/unterhaltung.xml", "https://www.bild.de/feed/lifestyle.xml", "https://www.bild.de/feed/alles.xml"]
 news_sitemap = "https://www.bild.de/sitemap-news.xml"
-fetch_pages = true
+fetch_pages = false
 added = 2026-10-28
 
 # Checked on 2026-10-28: feeds panorama (149 items) and nachrichten (176 items), both filtered by terms;
@@ -262,6 +264,7 @@ added = 2026-10-28
 
 # Checked on 2026-10-28: feed allethemen (30 items, 49 h); robots.txt without TDM reservation; imprint
 # without restrictions of reuse
+# source review 2027-01-01: fetch_pages = false: robots.txt states a text-and-data-mining reservation in natural language
 [[outlet]]
 id = "dwdl"
 name = "DWDL.de"
@@ -271,7 +274,7 @@ owner_group = "DWDL.de GmbH"
 focus = "TV and streaming"
 paywall_model = "free"
 feeds = ["https://www.dwdl.de/rss/allethemen.xml"]
-fetch_pages = true
+fetch_pages = false
 added = 2026-10-28
 
 # Checked on 2026-10-28: feeds nachrichten, quoten (TV ratings) and meinungen (reviews and commentary),
